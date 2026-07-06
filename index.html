@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tax Invoice GST Billing</title>
+    <script>
+      (function() {
+        try {
+          var target = window;
+          var desc = Object.getOwnPropertyDescriptor(target, 'fetch');
+          if (!desc && typeof Window !== 'undefined' && Window.prototype) {
+            target = Window.prototype;
+            desc = Object.getOwnPropertyDescriptor(target, 'fetch');
+          }
+          if (desc && !desc.set && desc.configurable) {
+            var originalFetch = desc.get ? desc.get.call(window) : desc.value;
+            var currentFetch = originalFetch;
+            Object.defineProperty(target, 'fetch', {
+              get: function() { return currentFetch; },
+              set: function(newFetch) { currentFetch = newFetch || originalFetch; },
+              configurable: true,
+              enumerable: true
+            });
+          }
+        } catch(e) {
+          console.warn('Unable to wrap window.fetch setter:', e);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
